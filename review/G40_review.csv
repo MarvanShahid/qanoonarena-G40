@@ -1,0 +1,11 @@
+session_id,decision,reason
+i210735-T1-01,accept,CA-68 says the supplier is entitled to be reimbursed from the property of the incapable person; quote is verbatim and keyword fits
+i210735-T1-02,fix,answer and TPA-54 quote are correct but keyword 'interest' also matches a wrong 'yes it creates an interest' reply; use 'not|does not' or '54'
+i210794-T2-01,accept,SHC-100015 sets aside the conviction and remands the case to the IInd A.D.J (East) Karachi; quote and keywords match the order
+i210794-T2-02,accept,SHC-100253 dismisses the appeal in limine and leaves the suit to be decided in accordance with law; quote is verbatim
+i210852-T3-01,accept,CA-72 requires money paid by mistake to be repaid; the mistake is only stated in turn 1 and two filler turns follow so memory is really needed
+i210852-T3-02,accept,entrustment and selling the camera are only in turn 1; PPC-405 defines criminal breach of trust and the quote supports it
+i210852-T4-01,accept,section is named only in turn 1; CPC-151 amendment note reads Ins. by Act No. VII of 2020 s.18 and the year is among the keywords
+i210852-T4-02,accept,section is named only in turn 1; PPC-447 note reads Subs. by Ord. 86 of 2002 for the old fine amounts; year is in keywords
+i210735-T5-01,fix,abstain is correct (no bank records in corpus) but 'Can these documents tell me' gives the answer away; ask it as a normal user question
+i210794-T5-02,accept,SHC-100015 only directs completing the trial within three months; the actual scheduled date is not in the corpus so abstain is right
