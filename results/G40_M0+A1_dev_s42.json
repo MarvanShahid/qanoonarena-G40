@@ -1,0 +1,31 @@
+{
+  "run_id": "G40_M0+A1_dev_s42_20261203-185136",
+  "group_id": "G40",
+  "config": "M0+A1",
+  "memory": "M0",
+  "adapter": "A1",
+  "seed": 42,
+  "split": "dev",
+  "config_hash": "f1c935f7080e",
+  "adapter_hash": "2d53f604beeb",
+  "backend": "hf",
+  "prompt_hash": "20043fdea53f",
+  "corpus_hash": "6e449a2a1669",
+  "n_sessions": 100,
+  "wall_clock_s": 2497.8,
+  "python": "3.13.16",
+  "summary": {
+    "score": 61.48,
+    "accuracy": 0.56,
+    "citation_f1": 0.5,
+    "abstain_f1": 1.0,
+    "memory_recall": 0.125,
+    "efficiency": 1.0,
+    "tokens_per_turn": 1614.0,
+    "latency_p50_ms": 9030,
+    "latency_p95_ms": 17285,
+    "ungrounded_rate": 0.31,
+    "n_turns": 100
+  },
+  "warning": ""
+}
