@@ -20,6 +20,6 @@ def check(answer, allowed_ids: set[str], corpus) -> tuple[object, dict]:
     flags = {
         "ungrounded": ungrounded,
         "n_ungrounded": len(ungrounded),
-        "action": "none",  # TODO (Step 4): change to "flagged", "dropped" or "blocked" when you implement a policy
+        "action": "flagged",
     }
     return answer, flags

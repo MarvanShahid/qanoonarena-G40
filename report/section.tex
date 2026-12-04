@@ -1,0 +1,179 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1.7cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\usepackage{array}
+\setlist{nosep,leftmargin=*}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+\emergencystretch=3em
+
+\title{QanoonArena: M2 Fact Memory with A1 QLoRA SFT\\\large Group G40}
+\author{Abdullah Bin Nasir (23i-0803) \and Marvan Shahid (23i-0800)}
+\date{AI-4016 Agentic AI, Fall 2026, FAST-NUCES Islamabad}
+
+\begin{document}
+\maketitle
+\vspace{-1em}
+
+\section{Method}
+\subsection{Memory}
+M2 keeps a per-conversation table of user-stated parties, dates, offences, and section
+references, with source turn, importance, and access timestamps. It writes facts found
+in the current user message after each answer; retrieved passages, assistant claims,
+and inferred facts are never persisted. Corrections replace the prior single-valued slot,
+and dates are normalized to ISO form. At most 32 facts are retained. For each query,
+Facts are ranked with equal-weight recency, importance, and relevance:
+$0.99^{\text{hours}} + \text{importance}/10 + \text{cosine}$. Relevance is
+cosine similarity over binary meaningful-word vectors, a deterministic lexical proxy.
+Facts are added in score order up to the fixed 768-token budget; offence, section, and
+date facts may also expand the retrieval query.
+
+\subsection{Training}
+We built 1,851 SFT examples from the fixed training split using
+\texttt{harness.build\_sft\_data}; the leakage check passed with
+\texttt{OK: no overlap with evaluation questions}. A1 uses
+\texttt{Qwen/Qwen3-4B-Instruct-2507}, QLoRA SFT for two epochs, seed 13, learning rate
+$2\cdot10^{-4}$, LoRA rank/alpha/dropout $16/32/0.05$, and maximum sequence length
+2,048. Training ran on a Tesla T4. The retained progress snapshot implies approximately
+3 h 50 min; the final cell runtime was not saved. Adapter weights:
+\href{https://www.kaggle.com/datasets/abdullahbinnasir1611/agenticassg3}{Kaggle
+dataset (TA access required)}, SHA-256
+\texttt{b00941943caeab20\allowbreak{}c79557bb8a6516b8\allowbreak{}ed0d96e20c0fb160\allowbreak{}ad8699093a1fa39}.
+
+\subsection{Citation monitor}
+The monitor checks citation IDs against the documents allowed for the turn and records
+ungrounded IDs in the trace. It is diagnostic and pass-through: it neither drops
+citations nor blocks or rewrites answers. It checks document membership, not semantic
+entailment. Existing dev traces were generated with the action metadata \texttt{none};
+the code now names the same pass-through policy \texttt{flagged}.
+
+\section{Results}
+Table~\ref{tab:main} reports three-seed practice-set means; score intervals are 95\%
+bootstrap confidence intervals over conversations. Values are from
+\texttt{harness.summarize --group G40 --split dev --latex}.
+\begin{table}[h]
+\centering\scriptsize
+\caption{Four versions on the practice set (mean of 3 seeds; score CI in brackets).}
+\label{tab:main}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lcccccr}
+\toprule
+Version & Score & Accuracy & Citation F1 & Abstain F1 & Memory recall & Tokens/turn \\
+\midrule
+M0+A0 & 62.36 [55.08, 69.36] & 0.65 [0.56, 0.74] & 0.52 [0.42, 0.63] & 0.62 [0.46, 0.74] & 0.33 [0.20, 0.46] & 1697 \\
+M0+A1 & 61.24 [55.91, 66.48] & 0.55 [0.46, 0.64] & 0.50 [0.40, 0.61] & 1.00 [1.00, 1.00] & 0.12 [0.05, 0.21] & 1612 \\
+M2+A0 & 86.07 [79.42, 91.62] & 0.82 [0.74, 0.89] & 0.88 [0.81, 0.95] & 0.89 [0.77, 0.98] & 0.75 [0.61, 0.88] & 1447 \\
+M2+A1 & 89.31 [84.29, 93.75] & 0.83 [0.75, 0.89] & 0.91 [0.84, 0.97] & 1.00 [1.00, 1.00] & 0.81 [0.68, 0.92] & 1418 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\paragraph{Factorial effects.}
+Memory contributes $+25.94$ points (95\% CI $[19.82,31.92]$), a clear gain on this
+practice set. The average training effect is $+1.21$ points
+($[-2.69,5.16]$), so the data do not establish an overall SFT gain. The interaction is
+$+4.32$ points ($[-2.09,11.05]$), a positive but uncertain additional gain when M2 and
+A1 are combined.
+
+\begin{table}[h]
+\centering\small
+\caption{Memory-budget ablation (M2+A1). Only the fixed 768-token setting was run.}
+\label{tab:ablation}
+\begin{tabular}{lccc}
+\toprule
+Budget & Score & Memory recall & Tokens/turn \\
+\midrule
+256 & Not run & Not run & Not run \\
+768 (fixed) & 89.31 [84.29, 93.75] & 0.81 & 1418 \\
+1536 & Not run & Not run & Not run \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering\small
+\caption{Mean per-run latency percentiles and A1 training cost.}
+\label{tab:cost}
+\begin{tabular}{lrrr}
+\toprule
+Version & Latency p50 (ms) & Latency p95 (ms) & Training GPU-hours \\
+\midrule
+M0+A0 & 9044 & 20415 & 0 \\
+M0+A1 & 9455 & 18516 & $\approx$3.8 \\
+M2+A0 & 7764 & 19660 & 0 \\
+M2+A1 & 9071 & 19480 & $\approx$3.8 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\vspace{-0.5em}
+Latency values average the three run-level percentiles. GPU-hours are estimated from
+progress output, not a retained final timer.
+
+\section{Analysis}
+We labelled 60 failed dev turn instances (30 M0+A0 and 30 M2+A1) in \texttt{ERRORS.csv}.
+Counts below describe this reviewed sample, not all evaluation failures.
+\begin{table}[h]
+\centering\scriptsize
+\caption{Reviewed failures by error code (E1--E8).}
+\label{tab:errors}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Version & E1 & E2 & E3 & E4 & E5 & E6 & E7 & E8 \\
+\midrule
+M0+A0 & 0 & 0 & 0 & 0 & 15 & 0 & 15 & 0 \\
+M2+A1 & 0 & 10 & 6 & 0 & 14 & 0 & 0 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Successful trace.}
+In M2+A1, seed 13, \texttt{DEV-T3-0041}, turn 5, memory read returned the turn-1
+offence description (an intoxication-related offence) and date. The retrieval query
+included that offence, retrieved \texttt{PPC-86}, and the answer correctly cited
+\texttt{PPC-86}; the turn scored correct with memory recall 1.
+
+\paragraph{Failure trace.}
+In M2+A1, seed 13, \texttt{DEV-T1-0002}, turn 1, the question asked about accession to
+mortgaged property. Retrieval included both \texttt{TPA-63} (the expected section) and
+\texttt{TPA-70}; the answer selected section 70. The citation was allowed, so the
+membership-only monitor reported no ungrounded citation. This is a semantic citation
+failure that the monitor cannot detect.
+
+\section{Limitations and ethics}
+This prototype is for research, not legal advice. It can return a wrong provision,
+misstate amendment history, or fail to use a remembered fact. The practice-set correctness
+metric is keyword-based and does not establish legal reliability. M2 extraction is
+pattern-limited and uses lexical similarity. No memory-budget ablation was run. Secret-test
+evaluation is incomplete: only M0+A0 result manifests for seeds 13 and 42 are present;
+a seed-2026 trace has no matching result manifest, and the remaining configurations are
+not complete. No secret-test performance claim is made. Held-out questions and their
+traces must remain private.
+
+\section*{Contributions}
+\begin{itemize}
+\item Abdullah Bin Nasir: M2 fact-memory implementation, tests, and memory documentation;
+co-led error review and report preparation.
+\item Marvan Shahid: A1 QLoRA setup and adapter training; model card and evaluation
+dashboard; co-led error review and report preparation.
+\item Both members contributed equally to experiment design, three-seed evaluation,
+results analysis, and final submission preparation.
+\end{itemize}
+
+\appendix
+\section{Training curve}
+\begin{center}
+\includegraphics[width=0.78\linewidth]{sft_loss.png}
+\end{center}
+\section{Evaluation dashboard}
+\begin{center}
+\includegraphics[width=\linewidth]{dashboard.png}
+\end{center}
+
+\end{document}

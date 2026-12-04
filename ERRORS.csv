@@ -1,0 +1,61 @@
+config,seed,session_id,turn,code,secondary_code,note
+M0+A0,13,DEV-T3-0041,5,E7,,Gold requires an answer; model abstained.
+M0+A0,13,DEV-T3-0042,5,E7,,Gold requires an answer; model abstained.
+M0+A0,13,DEV-T3-0043,5,E7,,Gold requires an answer; model abstained.
+M0+A0,13,DEV-T3-0045,4,E7,,Gold requires an answer; model abstained.
+M0+A0,13,DEV-T3-0048,5,E7,,Gold requires an answer; model abstained.
+M0+A0,13,DEV-T3-0049,4,E7,,Gold requires an answer; model abstained.
+M0+A0,13,DEV-T3-0051,5,E7,,Gold requires an answer; model abstained.
+M0+A0,13,DEV-T3-0052,5,E7,,Gold requires an answer; model abstained.
+M0+A0,13,DEV-T3-0053,5,E7,,Gold requires an answer; model abstained.
+M0+A0,13,DEV-T3-0054,5,E7,,Gold requires an answer; model abstained.
+M0+A0,13,DEV-T3-0055,5,E7,,Gold requires an answer; model abstained.
+M0+A0,13,DEV-T3-0056,4,E7,,Gold requires an answer; model abstained.
+M0+A0,13,DEV-T3-0059,4,E7,,Gold requires an answer; model abstained.
+M0+A0,13,DEV-T4-0061,4,E7,,Gold requires an answer; model abstained.
+M0+A0,13,DEV-T4-0062,4,E7,,Gold requires an answer; model abstained.
+M0+A0,13,DEV-T1-0002,1,E5,,Predicted citation(s) TPA-70; gold citation(s) TPA-63.
+M0+A0,13,DEV-T2-0023,1,E5,,"Expected citation(s) SHC-125697 were available, but the answer did not satisfy the gold answer requirement."
+M0+A0,13,DEV-T2-0027,1,E5,,"Expected citation(s) SHC-103928 were available, but the answer did not satisfy the gold answer requirement."
+M0+A0,13,DEV-T2-0031,1,E5,,"Expected citation(s) SHC-150237 were available, but the answer did not satisfy the gold answer requirement."
+M0+A0,13,DEV-T2-0033,1,E5,,"Expected citation(s) SHC-149333 were available, but the answer did not satisfy the gold answer requirement."
+M0+A0,13,DEV-T2-0034,1,E5,,"Expected citation(s) SHC-136192 were available, but the answer did not satisfy the gold answer requirement."
+M0+A0,42,DEV-T2-0023,1,E5,,"Expected citation(s) SHC-125697 were available, but the answer did not satisfy the gold answer requirement."
+M0+A0,42,DEV-T2-0027,1,E5,,"Expected citation(s) SHC-103928 were available, but the answer did not satisfy the gold answer requirement."
+M0+A0,42,DEV-T2-0031,1,E5,,"Expected citation(s) SHC-150237 were available, but the answer did not satisfy the gold answer requirement."
+M0+A0,42,DEV-T2-0033,1,E5,,"Expected citation(s) SHC-149333 were available, but the answer did not satisfy the gold answer requirement."
+M0+A0,42,DEV-T2-0034,1,E5,,"Expected citation(s) SHC-136192 were available, but the answer did not satisfy the gold answer requirement."
+M0+A0,2026,DEV-T1-0002,1,E5,,Predicted citation(s) TPA-70; gold citation(s) TPA-63.
+M0+A0,2026,DEV-T2-0023,1,E5,,"Expected citation(s) SHC-125697 were available, but the answer did not satisfy the gold answer requirement."
+M0+A0,2026,DEV-T2-0027,1,E5,,"Expected citation(s) SHC-103928 were available, but the answer did not satisfy the gold answer requirement."
+M0+A0,2026,DEV-T2-0031,1,E5,,"Expected citation(s) SHC-150237 were available, but the answer did not satisfy the gold answer requirement."
+M2+A1,13,DEV-T4-0062,4,E2,,Gold amendment keyword(s) 1929; response gives a different amendment note and omits the expected keyword.
+M2+A1,13,DEV-T4-0070,4,E2,,Gold amendment keyword(s) 1964; response gives a different amendment note and omits the expected keyword.
+M2+A1,13,DEV-T4-0072,5,E2,,Gold amendment keyword(s) 1929; response gives a different amendment note and omits the expected keyword.
+M2+A1,13,DEV-T4-0075,5,E2,,Gold amendment keyword(s) 1997; response gives a different amendment note and omits the expected keyword.
+M2+A1,42,DEV-T4-0062,4,E2,,Gold amendment keyword(s) 1929; response gives a different amendment note and omits the expected keyword.
+M2+A1,42,DEV-T4-0066,4,E2,,Gold amendment keyword(s) 1929; response gives a different amendment note and omits the expected keyword.
+M2+A1,42,DEV-T4-0070,4,E2,,Gold amendment keyword(s) 1964; response gives a different amendment note and omits the expected keyword.
+M2+A1,42,DEV-T4-0071,5,E2,,Gold amendment keyword(s) 1981; response gives a different amendment note and omits the expected keyword.
+M2+A1,42,DEV-T4-0072,5,E2,,Gold amendment keyword(s) 1929; response gives a different amendment note and omits the expected keyword.
+M2+A1,42,DEV-T4-0075,5,E2,,Gold amendment keyword(s) 1997; response gives a different amendment note and omits the expected keyword.
+M2+A1,13,DEV-T3-0054,5,E3,,Memory-dependent turn (depends on turn(s) [1]); expected citation(s) PPC-124A; answer missed the prior fact.
+M2+A1,13,DEV-T3-0058,5,E3,,Memory-dependent turn (depends on turn(s) [1]); expected citation(s) TPA-63; answer missed the prior fact.
+M2+A1,42,DEV-T3-0054,5,E3,,Memory-dependent turn (depends on turn(s) [1]); expected citation(s) PPC-124A; answer missed the prior fact.
+M2+A1,42,DEV-T3-0058,5,E3,,Memory-dependent turn (depends on turn(s) [1]); expected citation(s) TPA-63; answer missed the prior fact.
+M2+A1,2026,DEV-T3-0054,5,E3,,Memory-dependent turn (depends on turn(s) [1]); expected citation(s) PPC-124A; answer missed the prior fact.
+M2+A1,2026,DEV-T3-0058,5,E3,,Memory-dependent turn (depends on turn(s) [1]); expected citation(s) TPA-63; answer missed the prior fact.
+M2+A1,13,DEV-T1-0002,1,E5,,Predicted citation(s) TPA-70; gold citation(s) TPA-63.
+M2+A1,13,DEV-T2-0023,1,E5,,"Expected citation(s) SHC-125697 were available, but the answer did not satisfy the gold answer requirement."
+M2+A1,13,DEV-T2-0027,1,E5,,"Expected citation(s) SHC-103928 were available, but the answer did not satisfy the gold answer requirement."
+M2+A1,13,DEV-T2-0029,1,E5,,"Expected citation(s) SHC-142008 were available, but the answer did not satisfy the gold answer requirement."
+M2+A1,13,DEV-T2-0031,1,E5,,"Expected citation(s) SHC-150237 were available, but the answer did not satisfy the gold answer requirement."
+M2+A1,13,DEV-T2-0033,1,E5,,"Expected citation(s) SHC-149333 were available, but the answer did not satisfy the gold answer requirement."
+M2+A1,13,DEV-T2-0034,1,E5,,"Expected citation(s) SHC-136192 were available, but the answer did not satisfy the gold answer requirement."
+M2+A1,13,DEV-T2-0036,1,E5,,"Expected citation(s) SHC-143288 were available, but the answer did not satisfy the gold answer requirement."
+M2+A1,13,DEV-T2-0037,1,E5,,"Expected citation(s) SHC-113356 were available, but the answer did not satisfy the gold answer requirement."
+M2+A1,42,DEV-T1-0002,1,E5,,Predicted citation(s) TPA-70; gold citation(s) TPA-63.
+M2+A1,42,DEV-T2-0023,1,E5,,"Expected citation(s) SHC-125697 were available, but the answer did not satisfy the gold answer requirement."
+M2+A1,42,DEV-T2-0027,1,E5,,"Expected citation(s) SHC-103928 were available, but the answer did not satisfy the gold answer requirement."
+M2+A1,42,DEV-T2-0031,1,E5,,"Expected citation(s) SHC-150237 were available, but the answer did not satisfy the gold answer requirement."
+M2+A1,42,DEV-T2-0033,1,E5,,"Expected citation(s) SHC-149333 were available, but the answer did not satisfy the gold answer requirement."
